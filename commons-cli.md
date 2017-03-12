@@ -1,7 +1,14 @@
 # Use Cases
 Java provides the [ProcessBuilder](https://docs.oracle.com/javase/7/docs/api/java/lang/ProcessBuilder.html) to create OS-level system processes. This library wraps the `ProcessBuilder` in an effort to make deploying and interpreting these processes easier.
 
-## CommandLineRequestBuilder
+## Processes
+The entrypoint to the API is super simple:
+```java
+CommandLineRequest request = createRequest();
+CommandLineResponse response = Processes.execute(request);
+```
+
+## CommandLineRequest
 First begin by building a `CommandLineRequest` using the `CommandLineRequestBuilder`. For example:
 ```java
 CommandLineRequest request = new CommandLineRequestBuilder()//
