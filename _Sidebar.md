@@ -1,3 +1,8 @@
 * [User Guide](home)
 * [commons-cli](commons-cli)
+  * [CommandLineRequestBuilder](commons-cli|command-line-request-builder)
+    * [.withEvaluator](commons-cli|with-evaluator)
+    * [.interruptOnFailure](commons-cli|interrupt-on-failure)
+    * [.interruptAfter](commons-cli|interrupt-after)
+  * [CommandLineResponse](commons-cli|command-line-response)
 * [commons-compress](commons-compress)
