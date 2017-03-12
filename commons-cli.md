@@ -1,4 +1,3 @@
-# Use Cases
 Java provides the [ProcessBuilder](https://docs.oracle.com/javase/7/docs/api/java/lang/ProcessBuilder.html) to create OS-level system processes. This library wraps the `ProcessBuilder` in an effort to make deploying and interpreting these processes easier.
 
 ## Processes
@@ -68,6 +67,26 @@ Non-interruption exception thrown: false
 Interruption message: Process interrupted after 5000 millis
 ```
 
+### .build(String) ###
+Most often, you will provide your command-line arguments in a simple `String`:
+```java
+new CommandLineRequestBuilder().build("/path/to/script -firstname Alan -lastname Buttars");
+```
+### .build(List<Argument>) ###
+However, depending on the specific process you deploy or the OS used, you may need to wrap some arguments with a character wrapper:
+```java
+List<Argument> arguments = Arrays.asList(//
+  new Argument("/path/to/script"), //
+  new Argument("-name", '"'), //
+  new Argument("Alan Buttars", '"'), //
+  new Argument("-email", '"'), //
+  new Argument("abuttars@example.com", '"'));
+new CommandLineRequestBuilder().build(arguments);
+```
+This would deploy a command line process with these arguments:
+```
+/path/to/script -name "Alan Buttars" -email abuttars@example.com
+```
 # CommandLineResponse
 `Processes.execute(CommandLineRequest)` returns a response object which indicates the details of the process result. How you parse this object depends on the process you are deploying, but here is a general purpose solution:
 ```java
