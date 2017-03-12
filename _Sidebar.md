@@ -1,6 +1,6 @@
 * [User Guide](home)
 * [commons-cli](commons-cli)
-  * [CommandLineRequestBuilder](commons-cli|commandlinerequestbuilder)
+  * [CommandLineRequestBuilder](commons-cli#commandlinerequestbuilder)
     * [.withEvaluator](commons-cli|withevaluator)
     * [.interruptOnFailure](commons-cli|interruptonfailure)
     * [.interruptAfter](commons-cli|interruptafter)
