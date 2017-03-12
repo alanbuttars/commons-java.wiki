@@ -5,5 +5,7 @@
     * [.withEvaluator](commons-cli#withevaluatorcommandlineevaluator)
     * [.interruptOnFailure](commons-cli#interruptonfailure)
     * [.interruptAfter](commons-cli#interruptafterlong)
+    * [.build](commons-cli#buildstring)
+    * [.build](commons-cli#buildlist)
   * [CommandLineResponse](commons-cli#commandlineresponse)
 * [commons-compress](commons-compress)
