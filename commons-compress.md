@@ -7,21 +7,51 @@ Currently, 16 different file types are supported:
 | 7z        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | ar        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | arj       | archive         |                         | :ballot_box_with_check: |
-| cpio      | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| dump      | archive         |                         | :ballot_box_with_check: |
-| jar       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| tar       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| zip       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | bzip2     | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| cpio      | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | deflate   | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| dump      | archive         |                         | :ballot_box_with_check: |
 | gzip      | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| jar       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | lzma      | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
 | pack200   | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
 | snappy    | compressed file |                         | :ballot_box_with_check: |
+| tar       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | xz        | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
 | z         | compressed file |                         | :ballot_box_with_check: |
+| zip       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 
 The usage is pretty basic. Below are examples for default and custom implementations. Take a look:
+
+### 7z ###
+```java
+/* Compression */
+File source = new File("test");
+File destination = new File("test.7z");
+Compress.directory(source).with7z().to(destination);
+
+List<? extends SevenZMethodConfiguration> contentMethods = Collections.singletonList(new SevenZMethodConfiguration(SevenZMethod.LZMA));
+Compress.directory(source).with7z().andContentMethods(contentMethods).to(destination);
+```
+
+### ar ###
+```java
+/* Compression */
+File source = new File("test");
+File destination = new File("test.a");
+Compress.directory(source).withAr().to(destination);
+
+int groupId = 0;
+int userId = 0;
+int longFileMode = ArArchiveOutputStream.LONGFILE_ERROR;
+int mode = 33188;
+Compress.directory(source).withAr()//
+  .andGroupId(groupId)//
+  .andUserId(userId)//
+  .andLongFileMode(longFileMode)//
+  .andMode(mode)//
+  .to(destination);
+```
 
 ### bzip2 ###
 ```java
@@ -42,6 +72,23 @@ Decompress.compressedFile(source).withBzip2().to(destination);
 
 boolean decompressConcatenated = true;
 Decompress.compressedFile(source).withBzip2().andDecompressConcatenated(decompressConcatenated).to(destination);
+```
+
+### cpio ###
+```java
+/* Compression */
+File source = new File("test.txt.cpio");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withCpio().to(destination);
+
+int blockSize = CpioConstants.BLOCK_SIZE;
+String encoding = CharsetNames.US_ASCII;
+short format = CpioConstants.FORMAT_NEW;
+Decompress.compressedFile(source).withCpio()//
+  .andBlockSize(blockSize)//
+  .andEncoding(encoding)//
+  .andFormat(format)//
+  .to(destination);
 ```
 
 ### deflate ###
