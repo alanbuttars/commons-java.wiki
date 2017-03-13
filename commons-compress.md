@@ -21,8 +21,151 @@ Currently, 16 different file types are supported:
 | xz        | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
 | z         | compressed file |                         | :ballot_box_with_check: |
 
+The usage is pretty basic. Below are examples for default and custom implementations. Take a look:
 
-## Compress.file(File)
-## Compress.directory(File)
-## Decompress.compressedFile(File)
-## Decompress.archive(File)
+### bzip2 ###
+```java
+/* Compression */
+File source = new File("test.txt");
+File destination = new File("test.txt.bz2");
+Compress.file(source).withBzip2().to(destination);
+
+int blockSize = BZip2Constants.MIN_BLOCKSIZE;
+Compress.file(source).withBzip2().andBlockSize(blockSize).to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.txt.bz2");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withBzip2().to(destination);
+
+boolean decompressConcatenated = true;
+Decompress.compressedFile(source).withBzip2().andDecompressConcatenated(decompressConcatenated).to(destination);
+```
+
+### deflate ###
+```java
+/* Compression */
+File source = new File("test.txt");
+File destination = new File("test.txt.deflate");
+Compress.file(source).withDeflate().to(destination);
+
+DeflateParameters parameters = new DeflateParameters();
+Compress.file(source).withDeflate().andParameters(parameters).to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.txt.deflate");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withDeflate().to(destination);
+
+DeflateParameters parameters = new DeflateParameters();
+Decompress.compressedFile(source).andParameters(parameters).to(destination);
+```
+
+### gzip ###
+```java
+/* Compression */
+File source = new File("test.txt");
+File destination = new File("test.txt.gz");
+Compress.file(source).withGzip().to(destination);
+
+GzipParameters parameters = new GzipParameters();
+Compress.file(source).withGzip().andParameters(parameters).to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.txt.gz");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withGzip().to(destination);
+
+boolean decompressConcatenated = true;
+Decompress.compressedFile(source).andDecompressConcatenated(decompressConcatenated).to(destination);
+```
+
+### lzma ###
+```java
+/* Compression */
+File source = new File("test.txt");
+File destination = new File("test.txt.lzma");
+Compress.file(source).withLzma().to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.txt.lzma");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withLzma().to(destination);
+```
+
+### pack200 ###
+```java
+/* Compression */
+File source = new File("test.txt");
+File destination = new File("test.txt.pack");
+Compress.file(source).withPack200().to(destination);
+
+Pack200Strategy mode = Pack200Strategy.TEMP_FILE;
+Map<String, String> properties = new HashMap<String, String>();
+Compress.file(source).withPack200().andMode(mode).andProperties(properties).to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.txt.pack");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withPack200().to(destination);
+
+Pack200Strategy mode = Pack200Strategy.TEMP_FILE;
+Map<String, String> properties = new HashMap<String, String>();
+Decompress.compressedFile(source).withPack200().andMode(mode).andProperties(properties).to(destination);
+```
+
+### snappy (compression not supported) ###
+```java
+/* Decompression of standard snappy */
+File source = new File("test.txt.sz");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withSnappy().to(destination);
+
+int blockSize = SnappyCompressorInputStream.DEFAULT_BLOCK_SIZE / 2;
+Decompress.compressedFile(source).withSnappy().andBlockSize(blockSize).to(destination);
+
+/* Decompression of framed snappy */
+Decompress.compressedFile(source).withFramedSnappy().to(destination);
+
+FramedSnappyDialect dialect = FramedSnappyDialect.IWORK_ARCHIVE;
+Decompress.compressedFile(source).withFramedSnappy().andDialect(dialect).to(destination);
+```
+
+### xz ###
+```java
+/* Compression */
+File source = new File("test.txt");
+File destination = new File("test.txt.xz");
+Compress.file(source).withXz().to(destination);
+
+int preset = LZMA2Options.PRESET_MAX;
+Compress.file(source).withXz().andPreset(preset).to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.txt.xz");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withXz().to(destination);
+
+boolean decompressConcatenated = true;
+Decompress.compressedFile(source).withXz().andDecompressConcatenated(decompressConcatenated).to(destination);
+```
+
+### z (compression not supported) ###
+```java
+/* Decompression */
+File source = new File("test.txt.z");
+File destination = new File("test.txt");
+Decompress.compressedFile(source).withZ().to(destination);
+```
