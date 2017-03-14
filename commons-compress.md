@@ -1,6 +1,6 @@
 The Apache Commons Compress project [here](https://commons.apache.org/proper/commons-compress/index.html) is a powerful API supporting compression and decompression actions on a bunch of different file types. My library attempts to make that API very simple to use without sacrificing its extensibility.
 
-Currently, the following file types are supported:
+## Supported file types
 
 | File type           | Category        | Compression             | Decompression           |
 | ------------------- | --------------- | -----------------------:| -----------------------:|
