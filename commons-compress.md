@@ -70,6 +70,19 @@ File destination = new File("test");
 Decompress.archive(source).withAr().to(destination);
 ```
 
+### arj ###
+**Compression not supported**
+
+```java
+/* Decompression */
+File source = new File("test.arj");
+File destination = new File("test");
+Decompress.archive(source).withArj().to(destination);
+
+String encoding = "UTF16";
+Decompress.archive(source).withArj().andEncoding(encoding).to(destination);
+```
+
 ### bzip2 ###
 ```java
 /* Compression */
