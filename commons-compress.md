@@ -4,7 +4,7 @@ Currently, the following file types are supported:
 
 | File type | Category        | Compression             | Decompression           |
 | --------- | --------------- | -----------------------:| -----------------------:|
-| [[7z|7z]]        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| [7z](#7z)        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | [[ar|ar]]        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | arj       | archive         |                         | :ballot_box_with_check: |
 | bzip2     | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
