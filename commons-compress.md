@@ -1,11 +1,11 @@
 The Apache Commons Compress project [here](https://commons.apache.org/proper/commons-compress/index.html) is a powerful API supporting compression and decompression actions on a bunch of different file types. My library attempts to make that API very simple to use without sacrificing its extensibility.
 
-Currently, 16 different file types are supported:
+Currently, the following file types are supported:
 
 | File type | Category        | Compression             | Decompression           |
 | --------- | --------------- | -----------------------:| -----------------------:|
-| 7z        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| ar        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| [[7z|7z]]        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| [[ar|ar]]        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 | arj       | archive         |                         | :ballot_box_with_check: |
 | bzip2     | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
 | cpio      | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
