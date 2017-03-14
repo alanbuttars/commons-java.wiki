@@ -25,13 +25,23 @@ The usage is pretty basic. Below are examples for default and custom implementat
 
 ### 7z ###
 ```java
-/* Compression */
+/* Compression (encryption not supported) */
 File source = new File("test");
 File destination = new File("test.7z");
 Compress.directory(source).with7z().to(destination);
 
 List<? extends SevenZMethodConfiguration> contentMethods = Collections.singletonList(new SevenZMethodConfiguration(SevenZMethod.LZMA));
 Compress.directory(source).with7z().andContentMethods(contentMethods).to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.7z");
+File destination = new File("test");
+Decompress.archive(source).with7z().to(destination);
+
+byte[] password = "password123!".getBytes();
+Decompress.archive(source).with7z().andDecryptWithPassword(password).to(destination);
 ```
 
 ### ar ###
@@ -51,6 +61,13 @@ Compress.directory(source).withAr()//
   .andLongFileMode(longFileMode)//
   .andMode(mode)//
   .to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.a");
+File destination = new File("test");
+Decompress.archive(source).withAr().to(destination);
 ```
 
 ### bzip2 ###
@@ -77,17 +94,31 @@ Decompress.compressedFile(source).withBzip2().andDecompressConcatenated(decompre
 ### cpio ###
 ```java
 /* Compression */
-File source = new File("test.txt.cpio");
-File destination = new File("test.txt");
-Decompress.compressedFile(source).withCpio().to(destination);
+File source = new File("test");
+File destination = new File("test.cpio");
+Compress.directory(source).withCpio().to(destination);
 
 int blockSize = CpioConstants.BLOCK_SIZE;
-String encoding = CharsetNames.US_ASCII;
-short format = CpioConstants.FORMAT_NEW;
-Decompress.compressedFile(source).withCpio()//
+String encoding = CharsetNames.UTF_16;
+short format = CpioConstants.FORMAT_NEW_CRC;
+Compress.directory(source).withCpio()//
   .andBlockSize(blockSize)//
   .andEncoding(encoding)//
   .andFormat(format)//
+  .to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.txt.cpio");
+File destination = new File("test.txt");
+Decompress.archive(source).withCpio().to(destination);
+
+int blockSize = CpioConstants.BLOCK_SIZE;
+String encoding = CharsetNames.UTF_16;
+Decompress.archive(source).withCpio()//
+  .andBlockSize(blockSize)//
+  .andEncoding(encoding)//
   .to(destination);
 ```
 
@@ -109,9 +140,21 @@ File destination = new File("test.txt");
 Decompress.compressedFile(source).withDeflate().to(destination);
 
 DeflateParameters parameters = new DeflateParameters();
-Decompress.compressedFile(source).andParameters(parameters).to(destination);
+Decompress.compressedFile(source).withDeflate().andParameters(parameters).to(destination);
 ```
 
+### dump (compression not supported) ###
+```java
+/* Decompression */
+File source = new File("test.dump");
+File destination = new File("test");
+Decompress.archive(source).withDump().to(destination);
+
+String encoding = "UTF16";
+Decompress.archive(source).withDump().andEncoding(encoding).to(destination);
+```
+
+/* 
 ### gzip ###
 ```java
 /* Compression */
@@ -172,13 +215,14 @@ Decompress.compressedFile(source).withPack200().andMode(mode).andProperties(prop
 ```
 
 ### snappy (compression not supported) ###
+**Compression not supported**
 ```java
 /* Decompression of standard snappy */
 File source = new File("test.txt.sz");
 File destination = new File("test.txt");
 Decompress.compressedFile(source).withSnappy().to(destination);
 
-int blockSize = SnappyCompressorInputStream.DEFAULT_BLOCK_SIZE / 2;
+int blockSize = SnappyCompressorInputStream.DEFAULT_BLOCK_SIZE;
 Decompress.compressedFile(source).withSnappy().andBlockSize(blockSize).to(destination);
 
 /* Decompression of framed snappy */
