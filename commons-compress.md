@@ -2,24 +2,24 @@ The Apache Commons Compress project [here](https://commons.apache.org/proper/com
 
 Currently, the following file types are supported:
 
-| File type | Category        | Compression             | Decompression           |
-| --------- | --------------- | -----------------------:| -----------------------:|
-| [7z](#7z)        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| [[ar|ar]]        | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| arj       | archive         |                         | :ballot_box_with_check: |
-| bzip2     | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
-| cpio      | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| deflate   | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
-| dump      | archive         |                         | :ballot_box_with_check: |
-| gzip      | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
-| jar       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| lzma      | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
-| pack200   | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
-| snappy    | compressed file |                         | :ballot_box_with_check: |
-| tar       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
-| xz        | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
-| z         | compressed file |                         | :ballot_box_with_check: |
-| zip       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| File type           | Category        | Compression             | Decompression           |
+| ------------------- | --------------- | -----------------------:| -----------------------:|
+| [7z](#7z)           | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| [ar](#ar)           | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| [arj](#arj)         | archive         |                         | :ballot_box_with_check: |
+| [bzip2](#bzip2)     | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| [cpio](#cpio)       | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| [deflate](#deflate) | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| [dump](#dump)       | archive         |                         | :ballot_box_with_check: |
+| [gzip](#gzip)       | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| [jar](#jar)         | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| [lzma](#lzma)       | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| [pack200](#pack200) | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| [snappy](#snappy)   | compressed file |                         | :ballot_box_with_check: |
+| [tar](#tar)         | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
+| [xz](#xz)           | compressed file | :ballot_box_with_check: | :ballot_box_with_check: |
+| [z](#z)             | compressed file |                         | :ballot_box_with_check: |
+| [zip](#zip)         | archive         | :ballot_box_with_check: | :ballot_box_with_check: |
 
 The usage is pretty basic. Below are examples for default and custom implementations. Take a look:
 
