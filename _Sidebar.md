@@ -9,3 +9,8 @@
     * [.build](commons-cli#buildlist)
   * [CommandLineResponse](commons-cli#commandlineresponse)
 * [commons-compress](commons-compress)
+  * [Supported file types](commons-compress#supportedfiletypes)
+  * [7z](commons-compress#7z)
+  * [7z](commons-compress#7z)
+  * [7z](commons-compress#7z)
+  * [7z](commons-compress#7z)
