@@ -71,7 +71,7 @@ Decompress.archive(source).withAr().to(destination);
 ```
 
 ### arj ###
-**Compression not supported**
+Compression not supported
 
 ```java
 /* Decompression */
