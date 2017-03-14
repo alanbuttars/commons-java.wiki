@@ -186,6 +186,36 @@ Decompress.compressedFile(source).withGzip()//
   .to(destination);
 ```
 
+### jar ###
+```java
+/* Compression */
+File source = new File("test");
+File destination = new File("test.jar");
+Compress.directory(source).withJar().to(destination);
+
+Compress.directory(source).withJar()//
+  .andComment("Java package comment")//
+  .andEncoding("UTF16")//
+  .andFallbackToUTF8(false)//
+  .andLevel(ZipArchiveOutputStream.DEFAULT_COMPRESSION)//
+  .andMethod(ZipEntry.DEFLATED)//
+  .andUnicodeExtraFieldPolicy(UnicodeExtraFieldPolicy.ALWAYS)//
+  .andUseLanguageEncoding(true)//
+  .andZip64Mode(Zip64Mode.ALWAYS)//
+  .to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.jar");
+File destination = new File("test");
+Decompress.archive(source).withJar().to(destination);
+
+Decompress.archive(source).withJar()//
+  .andEncoding("UTF16")//
+  .to(destination);
+```
+
 ### lzma ###
 ```java
 /* Compression */
@@ -243,6 +273,35 @@ Decompress.compressedFile(source).withSnappy()//
 FramedSnappyDialect dialect = FramedSnappyDialect.IWORK_ARCHIVE;
 Decompress.compressedFile(source).withFramedSnappy()//
   .andDialect(FramedSnappyDialect.IWORK_ARCHIVE)//
+  .to(destination);
+```
+
+### tar ###
+```java
+/* Compression */
+File source = new File("test");
+File destination = new File("test.tar");
+Compress.directory(source).withTar().to(destination);
+
+Compress.directory(source).withTar()//
+  .andAddPaxHeadersForNonAsciiNames(true)//
+  .andBigNumberMode(TarArchiveOutputStream.BIGNUMBER_ERROR)//
+  .andBlockSize(TarConstants.DEFAULT_BLKSIZE)//
+  .andEncoding("UTF8")//
+  .andLongFileMode(TarArchiveOutputStream.LONGFILE_ERROR)//
+  .andPreserveLeadingSlashes(true)//
+  .andRecordSize(TarConstants.DEFAULT_RCDSIZE)//
+  .to(destination);
+```
+
+```java
+/* Decompression */
+File source = new File("test.tar");
+File destination = new File("test");
+Decompress.archive(source).withTar()//
+  .andBlockSize(TarConstants.DEFAULT_BLKSIZE)//
+  .andEncoding("UTF8")//
+  .andRecordSize(TarConstants.DEFAULT_RCDSIZE)//
   .to(destination);
 ```
 
