@@ -1,5 +1,5 @@
+### Compression ###
 ```java
-/* Compression */
 File source = new File("test.txt");
 File destination = new File("test.txt.gz");
 Compress.file(source).withGzip().to(destination);
@@ -9,8 +9,8 @@ Compress.file(source).withGzip()//
   .to(destination);
 ```
 
+### Decompression ###
 ```java
-/* Decompression */
 File source = new File("test.txt.gz");
 File destination = new File("test.txt");
 Decompress.compressedFile(source).withGzip().to(destination);
