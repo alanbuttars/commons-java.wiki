@@ -1,7 +1,8 @@
-Compression not supported
+### Compression ###
+Not supported.
 
+### Decompression ###
 ```java
-/* Decompression */
 File source = new File("test.arj");
 File destination = new File("test");
 Decompress.archive(source).withArj().to(destination);
