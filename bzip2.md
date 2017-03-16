@@ -1,5 +1,5 @@
+### Compression ###
 ```java
-/* Compression */
 File source = new File("test.txt");
 File destination = new File("test.txt.bz2");
 Compress.file(source).withBzip2().to(destination);
@@ -9,8 +9,8 @@ Compress.file(source).withBzip2()//
   .to(destination);
 ```
 
+### Decompression ###
 ```java
-/* Decompression */
 File source = new File("test.txt.bz2");
 File destination = new File("test.txt");
 Decompress.compressedFile(source).withBzip2().to(destination);
