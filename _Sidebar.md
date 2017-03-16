@@ -26,3 +26,4 @@
   * [xz](commons-compress#xz)
   * [z](commons-compress#z)
   * [zip](commons-compress#zip)
+* [commons-config](commons-config)
