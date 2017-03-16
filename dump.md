@@ -1,7 +1,8 @@
-Compression not supported
+### Compression ###
+Not supported.
 
+### Decompression ###
 ```java
-/* Decompression */
 File source = new File("test.dump");
 File destination = new File("test");
 Decompress.archive(source).withDump().to(destination);
