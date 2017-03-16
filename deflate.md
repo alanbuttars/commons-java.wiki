@@ -1,5 +1,5 @@
+### Compression ###
 ```java
-/* Compression */
 File source = new File("test.txt");
 File destination = new File("test.txt.deflate");
 Compress.file(source).withDeflate().to(destination);
@@ -9,8 +9,8 @@ Compress.file(source).withDeflate()//
   .to(destination);
 ```
 
+### Decompression ###
 ```java
-/* Decompression */
 File source = new File("test.txt.deflate");
 File destination = new File("test.txt");
 Decompress.compressedFile(source).withDeflate().to(destination);
