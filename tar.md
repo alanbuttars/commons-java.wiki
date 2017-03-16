@@ -1,5 +1,5 @@
+### Compression ###
 ```java
-/* Compression */
 File source = new File("test");
 File destination = new File("test.tar");
 Compress.directory(source).withTar().to(destination);
@@ -15,8 +15,8 @@ Compress.directory(source).withTar()//
   .to(destination);
 ```
 
+### Decompression ###
 ```java
-/* Decompression */
 File source = new File("test.tar");
 File destination = new File("test");
 Decompress.archive(source).withTar()//
