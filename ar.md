@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Ar_(Unix)](https://en.wikipedia.org/wiki/Ar_(Unix)).
+
 ### Compression ###
 ```java
 File source = new File("test");
