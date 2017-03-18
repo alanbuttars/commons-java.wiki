@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/DEFLATE](https://en.wikipedia.org/wiki/DEFLATE).
+
 ### Compression ###
 ```java
 File source = new File("test.txt");
