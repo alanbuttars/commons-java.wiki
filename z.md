@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Compress](https://en.wikipedia.org/wiki/Compress).
+
 ### Compression ###
 Not supported.
 
