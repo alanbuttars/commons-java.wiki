@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Dump_(program)](https://en.wikipedia.org/wiki/Dump_(program)).
+
 ### Compression ###
 Not supported.
 
