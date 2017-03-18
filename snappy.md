@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Snappy_(compression)](https://en.wikipedia.org/wiki/Snappy_(compression)).
+
 ### Compression ###
 Not supported.
 
@@ -15,6 +17,8 @@ Decompress.compressedFile(source).withSnappy()//
 
 Framed snappy:
 ```java
+File source = new File("test.txt.sz");
+File destination = new File("test.txt");
 FramedSnappyDialect dialect = FramedSnappyDialect.IWORK_ARCHIVE;
 Decompress.compressedFile(source).withFramedSnappy()//
   .andDialect(FramedSnappyDialect.IWORK_ARCHIVE)//
