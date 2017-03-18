@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Bzip2](https://en.wikipedia.org/wiki/Bzip2).
+
 ### Compression ###
 ```java
 File source = new File("test.txt");
