@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Gzip](https://en.wikipedia.org/wiki/Gzip).
+
 ### Compression ###
 ```java
 File source = new File("test.txt");
