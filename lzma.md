@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Markov_chain_algorithm](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Markov_chain_algorithm).
+
 ### Compression ###
 ```java
 File source = new File("test.txt");
