@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/ARJ](https://en.wikipedia.org/wiki/ARJ).
+
 ### Compression ###
 Not supported.
 
