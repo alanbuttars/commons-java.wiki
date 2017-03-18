@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Pack200](https://en.wikipedia.org/wiki/Pack200).
+
 ### Compression ###
 ```java
 File source = new File("test.txt");
