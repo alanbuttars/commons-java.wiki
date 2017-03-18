@@ -1,3 +1,5 @@
+See [https://en.wikipedia.org/wiki/Zip_(file_format)](https://en.wikipedia.org/wiki/Zip_(file_format)).
+
 ### Compression ###
 ```java
 File source = new File("test");
