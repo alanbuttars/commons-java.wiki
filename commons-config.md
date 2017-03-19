@@ -1,4 +1,4 @@
-## Usage ##
+## Configuring sources ##
 Configuration sources can be registered through the `Watch` class. On application startup, use the `Watch` stubbing methods to (1) register files to be watched, and (2) construct configuration objects:
 
 ```java
@@ -33,9 +33,11 @@ public class Configurations {
 }
 ```
 
-### ConfigurationPropertesImpl ###
+### Responding to .properties file changes ###
+After registering a .properties file to be watched for changes:
+
 ```java
-public class Database implements ConfigurationEventSubscriber {
+public class Database implements FileEventSubscriber {
 
   public Database() {
     Configurations.eventBus.register(this);
@@ -50,10 +52,14 @@ public class Database implements ConfigurationEventSubscriber {
     return Configurations.database.getSource();
   }
 
+  @Override
+  public ConfigurationFileImpl subscribeTo() {
+    return Configurations.database;
+  }
 }
 ```
 
-### ConfigurationDirectoryImpl ###
+### Watching a directory ###
 Let's say you maintain a directory of configuration files. For example, your application supports client-specific configurations in a directory structure like this:
 ```
 clients/
@@ -63,16 +69,22 @@ clients/
 ```
 
 ```java
-public class ClientProperties implements {
+public class ClientProperties implements FileEventHandler {
   
-  private final Map<String, ConfigurationPropertiesImpl> clientProperties;
+  private final Map<String, ConfigurationPropertiesImpl> configs;
 
   public ClientProperties() {
-    return Configurations.eventBus.register(this);
+    this.configs = new HashMap<String, ConfigurationPropertiesImpl>();
+    Configurations.eventBus.register(this);
   }
 
   public String getCompanyName(String clientName) {
-    return Configurations.clientProperties.get(clientName).getString("company.name");
+    return configs.get(clientName).getString("company.name");
+  }
+
+  @Override
+  public ConfigurationFileImpl subscribeTo() {
+    return Configurations.clientProperties;
   }
 
   @Override
