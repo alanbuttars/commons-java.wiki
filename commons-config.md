@@ -48,11 +48,6 @@ public class Database implements FileEventSubscriber {
   }
 
   @Override
-  public File reloadOnChangesTo() {
-    return Configurations.database.getSource();
-  }
-
-  @Override
   public ConfigurationFileImpl subscribeTo() {
     return Configurations.database;
   }
@@ -69,7 +64,7 @@ clients/
 ```
 
 ```java
-public class ClientProperties implements FileEventHandler {
+public class ClientProperties implements FileEventSubscriber {
   
   private final Map<String, ConfigurationPropertiesImpl> configs;
 
