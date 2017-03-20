@@ -3,7 +3,7 @@
 poll-every: 60                  # how often to query this file for changes
 
 poll-every-unit: 'seconds'      # time unit corresponding to above property
-                                #   valid values: 'millseconds', 'seconds', 'minutes', 'hours'
+                                # e.g., 'millseconds', 'seconds', 'minutes', 'hours'
 
 configurations:                 # list of configuration files to watch
 
