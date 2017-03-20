@@ -1,3 +1,28 @@
+```yaml
+poll-every: 60
+poll-every-unit: 'seconds'
+configurations:
+  - file: '/path/to/database.properties'
+    type: 'properties'
+    poll-every: 30
+    poll-every-unit: 'seconds'
+  - file: '/path/to/users.json'
+    type: 'json'
+    poll-every: 5
+    poll-every-unit: 'minutes'
+  - file: '/path/to/page-permissions.xml'
+    type: 'xml'
+    poll-every: 10
+    poll-every-unit: 'minutes'
+  - file: '/path/to/custom.csv'
+    type: 'com.yourdomain.subdomain.ConfigurationCustomImpl'
+    poll-every: 5
+    poll-every-unit: 'minutes'
+```
+
+
+
+
 ## Configuring sources ##
 Configuration sources can be registered through the `Watch` class. On application startup, use the `Watch` stubbing methods to (1) register files to be watched, and (2) construct configuration objects:
 
