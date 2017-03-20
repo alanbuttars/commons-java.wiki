@@ -1,27 +1,37 @@
+## commons-config.yaml ###
 ```yaml
-poll-every: 60
-poll-every-unit: 'seconds'
-configurations:
-  - file: '/path/to/database.properties'
+poll-every: 60                  # how often to query this file for changes
+
+poll-every-unit: 'seconds'      # time unit corresponding to above property
+                                #   valid values: 'millseconds', 'seconds', 'minutes', 'hours'
+
+configurations:                 # list of configuration files to watch
+
+  - file: '/path/to/database.properties'        # Java .properties file
     type: 'properties'
     poll-every: 30
     poll-every-unit: 'seconds'
-  - file: '/path/to/users.json'
+
+  - file: '/path/to/users.json'                 # JSON file
     type: 'json'
     poll-every: 5
     poll-every-unit: 'minutes'
-  - file: '/path/to/page-permissions.xml'
+
+  - file: '/path/to/page-permissions.xml'       # XML file
     type: 'xml'
     poll-every: 10
     poll-every-unit: 'minutes'
-  - file: '/path/to/custom.csv'
+
+  - file: '/path/to/custom.csv'                 # custom file
     type: 'com.yourdomain.subdomain.ConfigurationCustomImpl'
     poll-every: 5
     poll-every-unit: 'minutes'
+
+  - file: '/path/to/client-properties/'         # watch an entire directory
+    type: 'directory'
+    poll-every: 6
+    poll-every-unit: 'hours'
 ```
-
-
-
 
 ## Configuring sources ##
 Configuration sources can be registered through the `Watch` class. On application startup, use the `Watch` stubbing methods to (1) register files to be watched, and (2) construct configuration objects:
