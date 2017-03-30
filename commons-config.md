@@ -26,7 +26,7 @@ files:                 # list of configuration files to watch
     poll-every: 5
     poll-every-unit: 'minutes'
 
-  client-properties
+  client-properties:
     file: '/path/to/client-properties/'         # watch an entire directory
     poll-every: 6
     poll-every-unit: 'hours'
