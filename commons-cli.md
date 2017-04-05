@@ -7,7 +7,7 @@ CommandLineRequest request = createRequest();
 CommandLineResponse response = Processes.execute(request);
 ```
 
-## CommandLineRequest
+## CommandLineRequestBuilder
 First begin by building a `CommandLineRequest` using the `CommandLineRequestBuilder`. For example:
 ```java
 CommandLineRequest request = new CommandLineRequestBuilder()//
