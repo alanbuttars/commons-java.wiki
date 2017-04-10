@@ -1,4 +1,13 @@
-## commons-config.yaml ###
+Almost every project requires configurations, and those configurations sometimes require tweaking. Wouldn't it be nice to deploy your application, then adjust configurations and watch them affect the application on the fly? That's what the commons-config module tries to accomplish. Setup is basic:
+
+1. Define a master YAML file which specifies all configuration files used in your application
+2. At application startup, build objects referencing those configuration files
+3. Use those configuration objects throughout your code
+
+If one of the configuration files specified in your master YAML (or the master YAML itself) is updated, the configuration object associated with it is automatically updated. No redeploy is necessary, so there's no need to worry about application downtime!
+
+## 1. commons-config.yaml ###
+The master YAML file is simple. Just define the files to watch and how often to poll them for changes:
 ```yaml
 master:
   poll-every: 60                  # how often to query this file for changes
@@ -35,8 +44,8 @@ files:                 # list of configuration files to watch
     poll-every-unit: 'hours'
 ```
 
-## Configuring sources ##
-Configuration sources can be registered through the `Watch` class. On application startup, use the `Watch` stubbing methods to (1) register files to be watched, and (2) construct configuration objects:
+## 2. Configuring sources ##
+Configuration sources can be registered through the `Watch` class. On application startup, use the `Watch` stubbing methods to construct configuration objects using several supported file types (JSON, PROPERTIES, XML, and YAML) or define your own object.
 
 ```java
 public class Configurations {
@@ -48,10 +57,10 @@ public class Configurations {
   public static final ConfigurationPropertiesImpl database;
 
   /* To watch a single .json file, use ConfigurationJsonImpl */
-  public static final ConfigurationJsonCollectionImpl<List<User>> users;
+  public static final ConfigurationJsonCollectionImpl<List<PagePermission>> pagePermissions;
 
   /* To watch a single XML file, use ConfigurationXmlImpl */
-  public static final ConfigurationXmlImpl<PagePermissions> pagePermissions;
+  public static final ConfigurationXmlImpl<User> adminUser;
 
   /* To watch some custom file, define your own class */
   public static final ConfigurationMyCustomImpl custom;
@@ -64,10 +73,29 @@ public class Configurations {
     Watch watch = Watch.config().withEventBus(eventBus);    
 
     database = watch.properties("database");
-    users = watch.json("users").mappedTo(new TypeReference<List<User>>() {});
-    pagePermissions = watch.xml("page-permissions").mappedTo(PagePermission.class);
+    adminUser = watch.xml("users").mappedTo(User.class);
+    pagePermissions = watch.json("page-permissions").mappedTo(new TypeReference<List<PagePermission>>() {});
     custom = watch.file("custom");
     clientProperties = watch.directory("client-properties");
   }
+}
+```
+
+More file types are defined. Check the side menu.
+
+## 3. Use your configuration objects
+Now just use the singleton configuration objects throughout your application:
+
+```java
+public List<PagePermission> getPermissionsForUser(User user) {
+  String username = Configurations.database.getString("db.username");
+  String password = Configurations.database.getString("db.password");
+  Connection connection = buildConnection(username, password);
+  User adminUser = Configurations.adminUser.getValue();
+  List<PagePermission> pagePermissions = Configurations.pagePermissions.getValue();
+  if (adminUser.equals(user)) {
+    return pagePermission;
+  }
+  return pagePermissions.filter(p -> !p.requiresAdmin());
 }
 ```
