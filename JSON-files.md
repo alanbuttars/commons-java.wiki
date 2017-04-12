@@ -20,7 +20,6 @@ public class Credentials {
 ```
 
 ### 2. Write your JSON configuration file(s)
-These configuration files can be changed during runtime. During the next time the JSON file is polled, the object associated with the file is updated
 ```json
 // database.json
 {
@@ -71,12 +70,12 @@ files:
 ```java
 public class Configurations {
 
-  public static final ConfigurationJsonImpl db;
+  public static final ConfigurationJsonImpl<Database> db;
   public static final ConfigurationJsonCollectionImpl<List<Credentials>> creds;
 
   static {
     EventBus eventBus = new EventBusSyncImpl();
-    Watch watch = Watch.config("/path/to/commons.config.yaml").withEventBus(eventBus);    
+    Watch watch = Watch.config("/path/to/commons.config.yml").withEventBus(eventBus);    
 
     db = watch.json("db").mappedTo(Database.class);
     creds = watch.json("creds").mappedTo(new TypeReference<List<Credentials>>() {});
