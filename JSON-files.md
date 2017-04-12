@@ -71,18 +71,32 @@ files:
 ```java
 public class Configurations {
 
-  /* Singleton eventbus to handle all file change events */
-  public static final EventBus eventBus;
-  
-  public static final ConfigurationJsonImpl database;
-  public static final ConfigurationJsonCollectionImpl<List<Credentials>> credentials;
+  public static final ConfigurationJsonImpl db;
+  public static final ConfigurationJsonCollectionImpl<List<Credentials>> creds;
 
   static {
-    eventBus = new EventBusSyncImpl();
+    EventBus eventBus = new EventBusSyncImpl();
     Watch watch = Watch.config("/path/to/commons.config.yaml").withEventBus(eventBus);    
 
-    database = watch.json("db").mappedTo(Database.class);
-    credentials = watch.json("creds").mappedTo(new TypeReference<List<Credentials>>() {});
+    db = watch.json("db").mappedTo(Database.class);
+    creds = watch.json("creds").mappedTo(new TypeReference<List<Credentials>>() {});
   }
+}
+```
+
+### 5. Use your configuration objects throughout your code
+The JSON files will be polled as often as configured in the master YAML. When the JSON file is updated, the following poll will update the object. Configure your application on the fly!
+
+```java
+public static void main(String[] args) {
+  String database = Configurations.db.getDatabase();
+  String host = Configurations.db.getHost();
+  Connection connection = createConnection(database, host);
+  Credentials credentials = Configurations.creds
+    .stream()
+    .filter(c -> c.getUsername().equals("admin"))
+    .findFirst()
+    .get();
+  query(connection, credentials.getUsername(), credentials.getPassword());
 }
 ```
