@@ -29,8 +29,10 @@ host: 'db.mydomain.com'
 # clients.yml
 - username: 'admin'
   password: 'adm1n_s3cr3t'
+
 - username: 'service_a'
   password: 's3rv1c3_a_s3cr3t'
+
 - username: 'service_b'
   password: 's3rv1c3_b_s3cr3t'
 ```
@@ -65,7 +67,7 @@ public class Configurations {
 
   static {
     EventBus eventBus = new EventBusSyncImpl();
-    Watch watch = Watch.config("/path/to/commons.config.yaml").withEventBus(eventBus);    
+    Watch watch = Watch.config("/path/to/commons.config.yml").withEventBus(eventBus);    
 
     db = watch.yaml("db").mappedTo(Database.class);
     creds = watch.yaml("creds").mappedTo(new TypeReference<List<Credentials>>() {});
