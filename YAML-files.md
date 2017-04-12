@@ -25,7 +25,7 @@ public class Credentials {
 db: 'clients'
 host: 'db.mydomain.com'
 ```
-```json
+```yaml
 # clients.yml
 - username: 'admin'
   password: 'adm1n_s3cr3t'
