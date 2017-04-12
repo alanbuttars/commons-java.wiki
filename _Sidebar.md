@@ -31,4 +31,4 @@
   * [xml](XML-files)
   * [yaml](YAML-files)
   * [custom](Custom-files)
-  * [directories](directories)
+  * [directories](Directories)
