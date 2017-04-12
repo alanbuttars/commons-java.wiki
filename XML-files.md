@@ -80,10 +80,11 @@ The JSON files will be polled as often as configured in the master YAML. When th
 
 ```java
 public static void main(String[] args) {
-  String database = Configurations.db.getDatabase();
-  String host = Configurations.db.getHost();
+  String database = Configurations.db.getValue().getDatabase();
+  String host = Configurations.db.getValue().getHost();
   Connection connection = createConnection(database, host);
   Credentials credentials = Configurations.creds
+    .getValue()
     .stream()
     .filter(c -> c.getUsername().equals("admin"))
     .findFirst()
