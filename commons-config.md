@@ -6,10 +6,10 @@ Almost every project requires configurations, and those configurations sometimes
 
 If one of the configuration files specified in your master YAML (or the master YAML itself) is updated, the configuration object associated with it is automatically updated. No redeploy is necessary, so there's no need to worry about application downtime!
 
-## 1. commons-config.yaml ###
+## 1. Define a commons.config.yml ###
 The master YAML file is simple. Just define the files to watch and how often to poll them for changes:
 ```yaml
-master:
+master:                           # referring to this file itself
   poll-every: 60                  # how often to query this file for changes
 
   poll-every-unit: 'seconds'      # time unit corresponding to above property
@@ -17,85 +17,79 @@ master:
 
   pool-size: 10                   # number of threads in the pool of file polls
 
-files:                 # list of configuration files to watch
-  database:
-    file: '/path/to/database.properties'        # Java .properties file
+files:                                   # list the configuration files to watch
+  database:                              # give each file an alias
+    file: '/path/to/database.properties'
     poll-every: 30
     poll-every-unit: 'seconds'
 
   users:
-    file: '/path/to/users.json'                 # JSON file
+    file: '/path/to/users.json'
     poll-every: 5
     poll-every-unit: 'minutes'
 
   page-permissions:
-    file: '/path/to/page-permissions.xml'       # XML file
+    file: '/path/to/page-permissions.xml'
     poll-every: 10
     poll-every-unit: 'minutes'
 
-  custom:
-    file: '/path/to/custom.csv'                 # custom file
-    poll-every: 5
-    poll-every-unit: 'minutes'
-
   client-properties:
-    file: '/path/to/client-properties/'         # watch an entire directory
+    file: '/path/to/clients/'
     poll-every: 6
     poll-every-unit: 'hours'
 ```
 
-## 2. Configuring sources ##
-Configuration sources can be registered through the `Watch` class. On application startup, use the `Watch` stubbing methods to construct configuration objects using several supported file types (JSON, PROPERTIES, XML, and YAML) or define your own object.
+## 2. Create a `Watch` instance
+On application startup, create a singleton instance of the `Watch` class. You can create this instance in one of two ways:
+
+### A. Set the YAML path in a system property
+In your code:
+```java
+public static void main(String[] args) {
+  Watch watch = Watch.config().withEventBus(new EventBusSyncImpl());
+}
+```
+
+Then deploy your application with the system property:
+```
+java -Dcommons.config=/path/to/commons.config.yml -jar Application.jar
+```
+
+### B. Set the YAML path in your code
+In your code:
+```java
+public static void main(String[] args) {
+  Watch watch = Watch.config("/path/to/commons.config.yml").withEventBus(new EventBusSyncImpl());
+}
+```
+
+## 3. Use your `Watch` to create configuration objects
+Now that you have your `Watch` instance, you can use it to create configuration objects that (1) know how to parse your file, and (2) will react to file changes. Several file types are supported:
+* [JSON](JSON-files)
+* [Java .properties files](Java-.properties-files)
+* [XML](XML-files)
+* [YAML](YAML-files)
+* [Entire directories](Directories)
+* [A custom solution](Custom-files)
+
+Here's a non-exhaustive example of how you can configure your application:
 
 ```java
 public class Configurations {
-
-  /* Singleton eventbus to handle all file change events */
-  public static final EventBus eventBus;
   
-  /* To watch a single .properties file, use ConfigurationPropertiesImpl */
   public static final ConfigurationPropertiesImpl database;
-
-  /* To watch a single .json file, use ConfigurationJsonImpl */
   public static final ConfigurationJsonCollectionImpl<List<PagePermission>> pagePermissions;
-
-  /* To watch a single XML file, use ConfigurationXmlImpl */
   public static final ConfigurationXmlImpl<User> adminUser;
-
-  /* To watch some custom file, define your own class */
-  public static final ConfigurationMyCustomImpl custom;
-
-  /* To watch an entire directory, use ConfigurationDirectoryImpl */
   public static final ConfigurationDirectoryImpl clientProperties;
 
   static {
-    eventBus = new EventBusSyncImpl();
+    EventBus eventBus = new EventBusSyncImpl();
     Watch watch = Watch.config().withEventBus(eventBus);    
 
     database = watch.properties("database");
     adminUser = watch.xml("users").mappedTo(User.class);
     pagePermissions = watch.json("page-permissions").mappedTo(new TypeReference<List<PagePermission>>() {});
-    custom = watch.file("custom");
     clientProperties = watch.directory("client-properties");
   }
-}
-```
-
-More file types are defined. Check the side menu.
-
-## 3. Use your configuration objects
-Now just use the singleton configuration objects throughout your application:
-
-```java
-public List<PagePermission> getPermissionsForUser(User user) {
-  String username = Configurations.database.getString("db.username");
-  String password = Configurations.database.getString("db.password");
-  Connection connection = buildConnection(username, password);
-  User adminUser = Configurations.adminUser.getValue();
-  List<PagePermission> pagePermissions = Configurations.pagePermissions.getValue();
-  if (adminUser.equals(user)) {
-    return pagePermission;
-  }
-  return pagePermissions.filter(p -> !p.requiresAdmin());
 }
 ```
